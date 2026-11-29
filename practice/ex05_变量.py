@@ -6,4 +6,4 @@ students = [
 sorted_items = sorted(students,key = lambda x:x["score"],reverse = True)
 
 for student in sorted_items:
-    print(f"{student["name"]}:{student["score"]}")
+    print(f"{student['name']}:{student['score']}")
