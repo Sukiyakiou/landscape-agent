@@ -7,3 +7,4 @@ sorted_items = sorted(count_dict.items(),key = lambda x:x[1],reverse=True)
 
 for ch,count in sorted_items[:3]:
     print(f"'{ch}'出现了{count}次")
+    
