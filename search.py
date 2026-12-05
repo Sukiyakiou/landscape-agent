@@ -46,5 +46,6 @@ def main():
         print(r["text"][:50],"...\n")
 
 
-main()
+if __name__ == "__main__":
+    main()
 
