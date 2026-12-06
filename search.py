@@ -10,7 +10,7 @@ def make_grams(text,n=2):
         grams.append(g) 
     return grams
 
-def search(question,chunks,top_k = 3):
+def search(question,chunks,top_k = 5):
     grams = make_grams(question)
 
     scored = []
