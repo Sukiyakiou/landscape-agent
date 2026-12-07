@@ -27,3 +27,7 @@ Thumbs.db
 *.log
 tmp/scores.txt
 practice_bak/
+
+# 模型缓存（90+ MB，绝不入库）
+fastembed_cache/
+.hf_cache/
