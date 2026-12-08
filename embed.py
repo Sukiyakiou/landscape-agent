@@ -26,6 +26,7 @@ def main():
         out.append({
             "id": c["id"],
             "source": c["source"],
+            "text": c["text"],  
             "vector": v.tolist(),          # numpy 数组 → 普通 list，否则 json 存不了
         })
 
