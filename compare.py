@@ -5,6 +5,10 @@ from fastembed import TextEmbedding
 from search import search
 from search_semantic import load_embeddings, search_semantic, MODEL_NAME
 
+# 两种检索器的阈值语义不同，所以用两个名字，别共用一个 RATIO。
+KW_RATIO = 0.6      # 关键词：相对阈值，占最高分的比例
+VEC_FLOOR = 0.55    # 向量：绝对阈值，余弦相似度的下限
+
 QUESTIONS = [
     "江南园林的建筑有什么特点",
     "北方园林的植物有什么特点",
@@ -29,13 +33,13 @@ def main():
     for i, q in enumerate(QUESTIONS, start=1):
         lines.append(f"【Q{i}】{q}")
 
-        kw = search(q, chunks_kw)
+        kw = search(q, chunks_kw, KW_RATIO)
         kw_str = " ".join(f"#{r['source'].split('#')[-1]}({r['score']})" for r in kw)
-        lines.append(f"  关键词: {kw_str}")
+        lines.append(f"  关键词[{len(kw)}段]: {kw_str}")
 
-        sm = search_semantic(q, chunks_emb, model)
+        sm = search_semantic(q, chunks_emb, model, VEC_FLOOR)
         sm_str = " ".join(f"#{r['source'].split('#')[-1]}({r['score']:.3f})" for r in sm)
-        lines.append(f"  向量  : {sm_str}")
+        lines.append(f"  向量[{len(sm)}段]  : {sm_str}")
 
         lines.append("")
 

@@ -29,7 +29,7 @@ def cosine(a, b):
     return dot / (len_a * len_b) if len_a and len_b else 0.0
 
 
-def search_semantic(question, chunks, model, top_k=5):
+def search_semantic(question, chunks, model,floor=0.55, top_k=5):
     q_vec = list(model.embed([question]))[0].tolist()
 
     scored = []
@@ -42,7 +42,8 @@ def search_semantic(question, chunks, model, top_k=5):
         })
 
     scored.sort(key=lambda x: x["score"], reverse=True)
-    return scored[:top_k]
+    kept = [r for r in scored if r["score"] >= floor]
+    return kept[:top_k]
 
 
 def main():

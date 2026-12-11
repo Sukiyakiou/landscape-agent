@@ -10,7 +10,23 @@ def make_grams(text,n=2):
         grams.append(g) 
     return grams
 
-def search(question,chunks,top_k = 5):
+
+def filter_by_threshold(results, ratio=0.6):
+    """只保留分数不低于最高分 ratio 倍的段落。
+
+    最高分为 0 时返回空列表 —— 说明一个字都没命中，别硬凑 5 段垃圾。
+    """
+    if not results:
+        return []
+
+    best = results[0]["score"]
+    if best <= 0:
+        return []
+
+    threshold = best * ratio
+    return [r for r in results if r["score"] >= threshold]
+
+def search(question,chunks,ratio=0.6):
     grams = make_grams(question)
 
     scored = []
@@ -32,7 +48,7 @@ def search(question,chunks,top_k = 5):
             "text": c["text"],
         })
     scored.sort(key=lambda x:x["score"],reverse=True)
-    return scored[:top_k]
+    return filter_by_threshold(scored, ratio)[:5]
 
 def main():
     chunks = json.load(open("out/chunks.json",encoding="utf-8"))
