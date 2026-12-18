@@ -7,11 +7,10 @@ from search_semantic import load_embeddings, search_semantic, MODEL_NAME
 
 KW_RATIO = 0.6
 VEC_FLOOR = 0.55
-OUT_PATH = "out/eval_result.txt"
 
 
 def ids_of(results):
-    """检索结果 → 段落号集合，例如 {11, 10}，抽 ID"""
+    """检索结果 → 段落号集合，例如 {11, 10},抽ID"""
     return {int(r["source"].split("#")[-1]) for r in results}
 
 
@@ -34,8 +33,9 @@ def main():
     chunks_emb = load_embeddings()
     model = TextEmbedding(MODEL_NAME)
 
+    OUT_PATH = "out/eval_result.txt"
+
     totals = {"关键词": [], "向量": []}
-    lines = []
 
     for i, item in enumerate(eval_set, start=1):
         q = item["q"]
@@ -46,24 +46,19 @@ def main():
             score = score_one(item, got)
 
             if score is None:
-                lines.append(f"Q{i:<2} {name}: 无答案题，返回 {len(got)} 段"
-                             + ("  ✅ 正确拒答" if not got else "  ⚠️ 误报"))
+                print(f"Q{i:<2} {name}: 无答案题，返回 {len(got)} 段"
+                      + ("  ✅ 正确拒答" if not got else "  ⚠️ 误报"))
             else:
                 totals[name].append(score)
-                lines.append(f"Q{i:<2} {name}: {score:.2f}  (got {sorted(got)})")
+                print(f"Q{i:<2} {name}: {score:.2f}  (got {sorted(got)})")
 
-    lines.append("")
-    lines.append("=== 平均命中率 ===")
+    print("\n=== 平均命中率 ===")
     for name, arr in totals.items():
-        lines.append(f"{name}：{sum(arr) / len(arr):.2%}  （{len(arr)} 题）")
+        print(f"{name}：{sum(arr) / len(arr):.2%}  （{len(arr)} 题）")
 
-    text = "\n".join(lines)
-    print(text)
-
-    # 自己写文件（UTF-8），不要用 shell 的 > 重定向
     with open(OUT_PATH, "w", encoding="utf-8") as f:
-        f.write(text)
-
+            f.write(totals)
+            
     print(f"[已写入 {OUT_PATH}]")
 
 
